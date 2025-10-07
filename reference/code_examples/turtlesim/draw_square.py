@@ -10,7 +10,7 @@ from rclpy.node import Node
 
 # We have to use the geometry_msgs/msg/Twist to control robots
 # Write in here what the correct import should be
-from geometry_msgs.msg ?
+from geometry_msgs.msg import Twist
 
 class DrawSquare(Node):
 
@@ -22,7 +22,7 @@ class DrawSquare(Node):
         # Remember that the 'create_publisher' function takes in three arguments
         # Message Type | Topic Name | Queue Length
         # Fill in those values here
-        self.publisher_ = self.create_publisher()
+        self.publisher_ = self.create_publisher(Twist, 'turtleX/cmd_vel', 2)
 
         # Functions running at 1Hz
         timer_period = 1.0  # seconds
@@ -42,14 +42,19 @@ class DrawSquare(Node):
         # the speed be, given the timer is running at 1hz?
         # (Note that values are in m/s)
         # Along which axis should I move in?
-        self.forward_msg = ?
-        self.forward_msg.linear = ?
+        self.forward_msg = Twist()
+        self.forward_msg.linear.x = 1
+        self.forward_msg.linear.y = 0
+        self.forward_msg.linear.z = 0
 
         # What if I want the robot to turn 90 degrees?
         # Along which axis?
         # (Note that values are in rad/s)
         self.turn_msg = Twist()
-        self.turn_msg.angular = ?
+        self.turn_msg.angular.x = 0
+        self.turn_msg.angular.y = 0
+        self.turn_msg.angular.z = Math.pi/2
+
 
     # Callback for the events
     def timer_callback(self):
@@ -57,12 +62,12 @@ class DrawSquare(Node):
         if (self.turning):
             # Call publisher here
             self.get_logger().info('Robot is Turning!')
-        
+            self.publisher_.publish(self.turn_msg)
         else:
             # Call publisher here
-       
+            self.get_logger().info('Robot is driving forward')
+            self.publisher_.publish(my twist values)
         # Get logger function call similar to 'cout' in C++
-        # or 'print()' in python
         
         # Flip the mode of the robot
         self.turning = not self.turning
