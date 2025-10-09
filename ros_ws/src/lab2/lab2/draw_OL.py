@@ -46,7 +46,7 @@ class DrawOL(Node):    ## <-- this is the syntax for python inheritance. who wud
         self.i = 1
         self.vel_msg = self.update_vel(self.i)
 
-    def update_vel(i):
+    def update_vel(self, i):
         tmp_vel_msg = Twist()
         match i:
             case 1:
