@@ -50,7 +50,7 @@ class DrawSpiral(Node):    ## <-- this is the syntax for python inheritance. who
         self.vel_msg.linear.z = 0.0
         self.vel_msg.angular.x = 0.0
         self.vel_msg.angular.y = 0.0
-        self.vel_msg.angular.z = math.pi/2 
+        self.vel_msg.angular.z = math.pi 
 
 
     # Callback for the events
