@@ -44,25 +44,30 @@ class DrawOL(Node):    ## <-- this is the syntax for python inheritance. who wud
         # Along which axis should I move in?
          
         self.i = 1
-        self.vel_msg = Twist()
-        match self.i:
-            case 1:
-                self.vel_msg.linear.x = 1.0
-            case 2:
-                self.vel_msg.angular.z = math.pi/2
-            case 3:
-                self.vel_msg.linear.x = 1.0
-            case 4:
-                self.vel_msg.angular.z = math.pi/2
-            case _:
-                 self.vel_msg = Twist()
+        self.vel_msg = self.update_vel(self.i)
 
+    def update_vel(i):
+        tmp_vel_msg = Twist()
+        match i:
+            case 1:
+                tmp_vel_msg.linear.x = 1.0
+            case 2:
+                tmp_vel_msg.angular.z = math.pi/2
+            case 3:
+                tmp_vel_msg.linear.x = 1.0
+            case 4:
+                tmp_vel_msg.angular.z = math.pi/2
+            case _:
+                 tmp_vel_msg = Twist()
+        return tmp_vel_msg
+    
     # Callback for the events
     def timer_callback(self):
         
         self.get_logger().info('Robot is driving')
         self.publisher_.publish(self.vel_msg)
         self.i += 1
+        self.vel_msg = self.update_vel(self.i)
        
 
 

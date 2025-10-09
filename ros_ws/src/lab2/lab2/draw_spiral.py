@@ -42,7 +42,7 @@ class DrawSpiral(Node):    ## <-- this is the syntax for python inheritance. who
         # the speed be, given the timer is running at 1hz?
         # (Note that values are in m/s)
         # Along which axis should I move in?
-        self.i = 0
+        self.i = 1
 
         self.vel_msg = Twist()
         self.vel_msg.linear.x = 1.0
@@ -50,7 +50,7 @@ class DrawSpiral(Node):    ## <-- this is the syntax for python inheritance. who
         self.vel_msg.linear.z = 0.0
         self.vel_msg.angular.x = 0.0
         self.vel_msg.angular.y = 0.0
-        self.vel_msg.angular.z = math.pi/2 - self.i*math.pi/8
+        self.vel_msg.angular.z = math.pi/2/self.i
 
 
     # Callback for the events
@@ -60,7 +60,7 @@ class DrawSpiral(Node):    ## <-- this is the syntax for python inheritance. who
         self.get_logger().info('Robot is driving and turning')
         self.publisher_.publish(self.vel_msg)
         self.i += 1
-        self.vel_msg.angular.z = math.pi/2 - self.i*math.pi/8
+        self.vel_msg.angular.z = math.pi/2/self.i
        
 
 
