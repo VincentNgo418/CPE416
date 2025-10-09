@@ -60,6 +60,7 @@ class DrawSpiral(Node):    ## <-- this is the syntax for python inheritance. who
         self.get_logger().info('Robot is driving and turning')
         self.publisher_.publish(self.vel_msg)
         self.i += 1
+        self.vel_msg.angular.z = math.pi/2 - self.i*math.pi/8
        
 
 
