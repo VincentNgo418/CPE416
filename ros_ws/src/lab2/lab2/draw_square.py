@@ -1,6 +1,6 @@
 import rclpy
 from rclpy.node import Node
-
+import math
 
 '''
     We're going to implement an open loop controller/FSM to have the turtlebot
@@ -22,7 +22,7 @@ class DrawSquare(Node):    ## <-- this is the syntax for python inheritance. who
         # Remember that the 'create_publisher' function takes in three arguments
         # Message Type | Topic Name | Queue Length
         # Fill in those values here
-        self.publisher_ = self.create_publisher(Twist, 'turtleX/cmd_vel', 2)
+        self.publisher_ = self.create_publisher(Twist, 'turtle1/cmd_vel', 2)
 
         # Functions running at 1Hz
         timer_period = 1.0  # seconds
@@ -43,17 +43,17 @@ class DrawSquare(Node):    ## <-- this is the syntax for python inheritance. who
         # (Note that values are in m/s)
         # Along which axis should I move in?
         self.forward_msg = Twist()
-        self.forward_msg.linear.x = 1
-        self.forward_msg.linear.y = 0
-        self.forward_msg.linear.z = 0
+        self.forward_msg.linear.x = 1.0
+        self.forward_msg.linear.y = 0.0
+        self.forward_msg.linear.z = 0.0
 
         # What if I want the robot to turn 90 degrees?
         # Along which axis?
         # (Note that values are in rad/s)
         self.turn_msg = Twist()
-        self.turn_msg.angular.x = 0
-        self.turn_msg.angular.y = 0
-        self.turn_msg.angular.z = Math.pi/2
+        self.turn_msg.angular.x = 0.0
+        self.turn_msg.angular.y = 0.0
+        self.turn_msg.angular.z = math.pi/2
 
 
     # Callback for the events
